@@ -1,0 +1,72 @@
+---
+const steps = [
+  {
+    number: '01',
+    title: 'Discovery & Planning',
+    body: 'We align on goals, users, technical requirements, and success metrics before writing a single line of code.',
+  },
+  {
+    number: '02',
+    title: 'Architecture & Design',
+    body: 'Scalable, secure systems designed for future growth — not just what\'s needed today.',
+  },
+  {
+    number: '03',
+    title: 'Agile Development',
+    body: 'Iterative delivery with full transparency. Regular feedback loops keep you in control without slowing us down.',
+  },
+  {
+    number: '04',
+    title: 'Testing & Validation',
+    body: 'Continuous QA and security checks throughout — not a bolt-on at the end that delays your launch.',
+  },
+  {
+    number: '05',
+    title: 'Deployment & Support',
+    body: 'Smooth launch, then ongoing optimisation and support as your product and team grow.',
+  },
+];
+---
+
+<section
+  id="process"
+  class="py-24 px-4 sm:px-6 lg:px-8 bg-slate-50"
+  aria-labelledby="process-heading"
+>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-blue text-sm font-semibold tracking-widest uppercase mb-3">How we work</p>
+      <h2 id="process-heading" class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+        Five steps from idea to production
+      </h2>
+      <p class="text-slate-500 text-lg max-w-2xl mx-auto">
+        A repeatable process that keeps projects on track and stakeholders informed at every stage.
+      </p>
+    </div>
+
+    <ol class="relative list-none m-0 p-0 max-w-3xl mx-auto" aria-label="Delivery process steps">
+      {steps.map(({ number, title, body }, i) => (
+        <li class="relative flex gap-8 pb-12 last:pb-0">
+          <!-- Vertical connector line (not on last item) -->
+          {i < steps.length - 1 && (
+            <div class="absolute left-6 top-12 bottom-0 w-0.5 bg-slate-200" aria-hidden="true" />
+          )}
+
+          <!-- Step number circle -->
+          <div
+            class="shrink-0 w-12 h-12 rounded-full bg-blue flex items-center justify-center text-white font-bold text-sm z-10"
+            aria-hidden="true"
+          >
+            {number}
+          </div>
+
+          <!-- Content -->
+          <div class="pt-2.5">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">{title}</h3>
+            <p class="text-slate-500 text-sm leading-relaxed">{body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

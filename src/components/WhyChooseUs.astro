@@ -1,0 +1,66 @@
+---
+const pillars = [
+  {
+    icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0',
+    title: 'Long-term partners, not vendors',
+    body: 'We make engineering decisions for scalability and maintainability, not to close a sprint. Our incentive is your long-term success, not our next contract.',
+  },
+  {
+    icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
+    title: 'Clear communication, no jargon',
+    body: 'We translate technical decisions into business outcomes. You always know what we\'re building, why, and what it means for your bottom line.',
+  },
+  {
+    icon: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z',
+    title: 'Senior-level engineering',
+    body: 'Every project is built by senior engineers with proven architectures. No junior hand-off, no learning-on-the-job at your expense.',
+  },
+  {
+    icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+    title: 'Security-first mindset',
+    body: 'Security is baked into infrastructure and application logic from day one — not added as an afterthought or a last-minute audit before launch.',
+  },
+  {
+    icon: 'M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z',
+    title: 'Flexible engagements',
+    body: 'Full build, dedicated team, or advisory — we adapt to where you are. Early-stage startup or scaling enterprise, the engagement model fits your needs.',
+  },
+  {
+    icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
+    title: 'Transparent & accountable',
+    body: 'No black-box billing or surprise overruns. Every decision is documented, every budget respected, and every milestone is yours to review before we move on.',
+  },
+];
+---
+
+<section
+  id="why-us"
+  class="py-24 px-4 sm:px-6 lg:px-8 bg-navy"
+  aria-labelledby="why-us-heading"
+>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-cyan text-sm font-semibold tracking-widest uppercase mb-3">Why LevelsTech</p>
+      <h2 id="why-us-heading" class="text-3xl sm:text-4xl font-bold text-white mb-4">
+        The engineering partner difference
+      </h2>
+      <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+        Most software vendors optimise for closing contracts. We optimise for outcomes your business can actually measure.
+      </p>
+    </div>
+
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 list-none m-0 p-0" role="list">
+      {pillars.map(({ icon, title, body }) => (
+        <li class="bg-navy-light rounded-2xl p-8 border border-slate-800">
+          <div class="w-12 h-12 bg-cyan/10 rounded-xl flex items-center justify-center mb-6" aria-hidden="true">
+            <svg class="w-6 h-6 text-cyan" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d={icon} />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-3">{title}</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">{body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,11 +1,31 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
+import Services from '../components/Services.astro';
+import WhyChooseUs from '../components/WhyChooseUs.astro';
+import Process from '../components/Process.astro';
+import SocialProof from '../components/SocialProof.astro';
+import SeoSpotlight from '../components/SeoSpotlight.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="LevelsTech — Build Software That Scales"
+  description="LevelsTech is your long-term engineering partner for web apps, mobile products, embedded systems, and SEO. Senior-level engineers in Amsterdam."
+>
+  <Nav />
+  <main>
+    <Hero />
+    <TrustBar />
+    <Services />
+    <WhyChooseUs />
+    <Process />
+    <SocialProof />
+    <SeoSpotlight />
+    <FinalCta />
+  </main>
+  <Footer />
 </Layout>

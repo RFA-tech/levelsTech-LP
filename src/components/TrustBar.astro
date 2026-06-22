@@ -1,0 +1,54 @@
+---
+const clients = [
+  'ClickValue', 'NetProfiler', 'LevelUpGroup', 'Blackbear', 'Poolder',
+  'De Onderwijskracht', 'Geldmaat', 'Code Orange', 'Peugeot',
+  'UvA', 'HvA', 'TicketLeft', 'Import Partners',
+];
+
+// Duplicate list so the marquee loops seamlessly
+const doubled = [...clients, ...clients];
+---
+
+<section aria-label="Clients we've worked with" class="bg-slate-50 border-y border-slate-200 py-10 overflow-hidden">
+  <p class="text-center text-slate-500 text-sm font-medium uppercase tracking-widest mb-8">
+    Trusted by leading teams
+  </p>
+
+  <div class="relative">
+    <ul
+      class="flex gap-16 w-max marquee-track"
+      role="list"
+      aria-label="Client names"
+    >
+      {doubled.map((name, i) => (
+        <li
+          class="whitespace-nowrap text-slate-600 font-semibold text-base select-none"
+          aria-hidden={i >= clients.length ? 'true' : undefined}
+        >
+          {name}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: 100%;
+      justify-content: center;
+      gap: 0.75rem 2rem;
+    }
+  }
+</style>

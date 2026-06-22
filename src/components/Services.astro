@@ -1,0 +1,141 @@
+---
+interface Service {
+  icon: string;
+  title: string;
+  what: string;
+  who: string;
+  benefits: string[];
+  isNew?: boolean;
+}
+
+const siteUrl = 'https://levelstech.site';
+
+const services: Service[] = [
+  {
+    icon: 'M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7',
+    title: 'Web Development',
+    what: 'Secure, scalable web applications — customer portals, SaaS products, internal dashboards, and enterprise web systems built to grow with your business.',
+    who: 'Startups launching web products · SMBs improving online operations · Enterprises scaling web infrastructure',
+    benefits: ['Faster time to market', 'Better UX and conversion', 'Scalable architecture', 'Clean API integration'],
+  },
+  {
+    icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
+    title: 'Mobile App Development',
+    what: 'Native or cross-platform iOS and Android apps built to solve real business problems — not just to tick a "we have an app" box.',
+    who: 'Startups building consumer or B2B mobile products · SMBs extending services to mobile · Enterprises enabling mobile-first workflows',
+    benefits: ['Stronger user engagement', 'Cross-device consistency', 'Secure transaction handling', 'Improved on-the-go productivity'],
+  },
+  {
+    icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+    title: 'Software Security & QA',
+    what: 'Testing, audits, and performance validation embedded throughout development — not bolted on at the end as an afterthought.',
+    who: 'Startups preparing for investor review · SMBs protecting customer data · Enterprises meeting compliance standards',
+    benefits: ['Reduced breach and downtime risk', 'Higher reliability', 'Regulatory compliance', 'Lower long-term maintenance cost'],
+  },
+  {
+    icon: 'M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18',
+    title: 'Embedded & IoT Solutions',
+    what: 'Software for hardware — sensors, machines, and connected ecosystems built for reliability in constrained, real-world environments.',
+    who: 'Hardware startups · SMBs automating operations · Enterprises implementing Industry 4.0',
+    benefits: ['Real-time data and monitoring', 'Operational efficiency', 'Smarter connected products', 'Proven reliability at the edge'],
+  },
+  {
+    icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
+    title: 'SEO Audits',
+    what: 'Comprehensive technical, on-page, and content audits that diagnose exactly why your site underperforms in search — with a clear path forward.',
+    who: 'Businesses seeing flat or declining organic traffic · Teams about to redesign · Companies suspecting technical SEO issues',
+    benefits: ['Clear, prioritised fix roadmap', 'No more guessing what hurts rankings', 'Core Web Vitals report', 'Competitor gap analysis'],
+    isNew: true,
+  },
+  {
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+    title: 'SEO Fixes',
+    what: 'Hands-on implementation of audit recommendations — technical fixes, structured data, metadata optimisation, and performance improvements.',
+    who: 'Businesses who have had an audit and need execution · Teams without in-house dev or SEO resourcing to implement fixes',
+    benefits: ['Faster path from audit to ranking improvement', 'No gap between "what to fix" and "who fixes it"', 'Measurable before/after results'],
+    isNew: true,
+  },
+];
+---
+
+<section
+  id="services"
+  class="py-24 px-4 sm:px-6 lg:px-8 bg-white"
+  aria-labelledby="services-heading"
+>
+  <div class="max-w-7xl mx-auto">
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <p class="text-blue text-sm font-semibold tracking-widest uppercase mb-3">What we build</p>
+      <h2 id="services-heading" class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+        Six ways we can help
+      </h2>
+      <p class="text-slate-500 text-lg max-w-2xl mx-auto">
+        From custom software to search visibility — every engagement is led by senior engineers
+        who think about your business, not just the code.
+      </p>
+    </div>
+
+    <!-- Cards grid -->
+    <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 list-none m-0 p-0" role="list">
+      {services.map(({ icon, title, what, who, benefits, isNew }) => (
+        <li class="relative bg-slate-50 rounded-2xl p-8 border border-slate-200 hover:border-blue transition-colors duration-200 flex flex-col">
+          {isNew && (
+            <span class="absolute top-4 right-4 text-xs font-semibold text-blue bg-blue-muted px-2.5 py-1 rounded-full">
+              New
+            </span>
+          )}
+
+          <!-- Icon -->
+          <div class="w-12 h-12 bg-blue-muted rounded-xl flex items-center justify-center mb-6" aria-hidden="true">
+            <svg class="w-6 h-6 text-blue" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d={icon} />
+            </svg>
+          </div>
+
+          <h3 class="text-xl font-bold text-slate-900 mb-3">{title}</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">{what}</p>
+
+          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Who it's for</p>
+          <p class="text-slate-500 text-sm mb-5">{who}</p>
+
+          <ul class="list-none m-0 p-0 mt-auto space-y-1.5" aria-label={`Benefits of ${title}`}>
+            {benefits.map(b => (
+              <li class="flex items-start gap-2 text-sm text-slate-700">
+                <svg class="w-4 h-4 text-blue mt-0.5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                {b}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#contact"
+            class="mt-6 inline-flex items-center text-blue text-sm font-semibold hover:underline"
+          >
+            Start a project
+            <svg class="ml-1 w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+{services.map(s => (
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": s.title,
+    "description": s.what,
+    "provider": {
+      "@type": "Organization",
+      "name": "LevelsTech",
+      "url": siteUrl,
+    },
+    "areaServed": { "@type": "Country", "name": "Netherlands" },
+  })} />
+))}

@@ -1,0 +1,76 @@
+---
+const testimonials = [
+  {
+    quote: "LevelsTech didn't just deliver the features — they thought through the architecture with us and flagged risks we hadn't considered. That's the difference between a vendor and a partner.",
+    name: 'Client Name',
+    role: 'CTO',
+    company: 'ClickValue',
+  },
+  {
+    quote: "We'd worked with agencies before but always felt like we were managing them. With LevelsTech the communication was so clear we could focus on the business side while they owned the engineering.",
+    name: 'Client Name',
+    role: 'Founder',
+    company: 'NetProfiler',
+  },
+  {
+    quote: "Security and compliance were non-negotiable for us. LevelsTech built them in from day one, which saved us a costly rework before our investor audit.",
+    name: 'Client Name',
+    role: 'Head of Product',
+    company: 'Geldmaat',
+  },
+];
+
+const clients = [
+  'ClickValue', 'NetProfiler', 'LevelUpGroup', 'Blackbear', 'Poolder',
+  'De Onderwijskracht', 'Geldmaat', 'Code Orange', 'Peugeot',
+  'UvA', 'HvA', 'TicketLeft', 'Import Partners',
+];
+---
+
+<section
+  id="social-proof"
+  class="py-24 px-4 sm:px-6 lg:px-8 bg-white"
+  aria-labelledby="social-proof-heading"
+>
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-blue text-sm font-semibold tracking-widest uppercase mb-3">Client stories</p>
+      <h2 id="social-proof-heading" class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">
+        What our partners say
+      </h2>
+    </div>
+
+    <!-- Testimonials -->
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20 list-none m-0 p-0" role="list">
+      {testimonials.map(({ quote, name, role, company }) => (
+        <li class="bg-slate-50 rounded-2xl p-8 border border-slate-200 flex flex-col">
+          <!-- Quote mark -->
+          <svg class="w-8 h-8 text-blue mb-4 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+          </svg>
+
+          <blockquote class="text-slate-700 text-sm leading-relaxed mb-6 flex-1">
+            &ldquo;{quote}&rdquo;
+          </blockquote>
+
+          <footer class="border-t border-slate-200 pt-4">
+            <p class="font-semibold text-slate-900 text-sm">{name}</p>
+            <p class="text-slate-500 text-xs">{role} · {company}</p>
+          </footer>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Client name grid -->
+    <div class="border-t border-slate-200 pt-12">
+      <p class="text-center text-slate-400 text-sm font-medium uppercase tracking-widest mb-8">
+        Companies we've built for
+      </p>
+      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-4 list-none m-0 p-0" role="list">
+        {clients.map(name => (
+          <li class="text-slate-500 font-semibold text-sm">{name}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
